@@ -1,0 +1,96 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="BMI.MainPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodel="clr-namespace:BMI.ViewModels"
+             x:DataType="viewmodel:MainViewModel"
+             BackgroundColor="#f0f8ff"
+             Padding="30">
+    <ScrollView>
+        <VerticalStackLayout Spacing="25" VerticalOptions="Center">
+            <!-- Logo -->
+            <Image Source="logo.png" 
+                   HeightRequest="120"
+                   HorizontalOptions="Center"
+                   Margin="0,0,0,10"/>
+
+            <!-- Input Card -->
+            <Border BackgroundColor="White" Padding="20" Stroke="#e0e0e0" StrokeThickness="1" 
+                    StrokeShape="RoundRectangle 15">
+                <VerticalStackLayout Spacing="20">
+                    <Label Text="Height (meters)" FontSize="18" TextColor="#34495e"/>
+                    <Entry Placeholder="e.g., 1.75" Keyboard="Numeric" 
+                           Text="{Binding HeightText}" FontSize="18"/>
+                    
+                    <Label Text="Weight (kg)" FontSize="18" TextColor="#34495e"/>
+                    <Entry Placeholder="e.g., 70" Keyboard="Numeric" 
+                           Text="{Binding WeightText}" FontSize="18"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Calculate Button -->
+            <Button Text="Calculate BMI" BackgroundColor="#3498db" TextColor="White"
+                    FontSize="20" FontAttributes="Bold" CornerRadius="10"
+                    Command="{Binding CalculateCommand}" HeightRequest="55"/>
+
+            <!-- Result Card -->
+            <Border BackgroundColor="White" Padding="20" Stroke="#e0e0e0" StrokeThickness="1" 
+                    StrokeShape="RoundRectangle 15" IsVisible="{Binding IsResultVisible}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="{Binding BmiValue, StringFormat='BMI: {0:F1}'}"
+                           FontSize="28" FontAttributes="Bold" 
+                           HorizontalOptions="Center" TextColor="#27ae60"/>
+                    <Label Text="{Binding Category}" FontSize="20" 
+                           HorizontalOptions="Center" TextColor="#7f8c8d"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- BMI CATEGORIES TABLE - ADD THIS SECTION -->
+            <Border BackgroundColor="White" Padding="20" Stroke="#e0e0e0" StrokeThickness="1" 
+                    StrokeShape="RoundRectangle 15" Margin="0,20,0,0">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="📊 BMI Categories" 
+                           FontSize="20" FontAttributes="Bold" 
+                           HorizontalOptions="Center" TextColor="#2c3e50"/>
+                    
+                    <!-- Category 1 -->
+                    <Grid ColumnDefinitions="2*,1*,1*" Padding="12" BackgroundColor="#ecf0f1">
+                        <Label Grid.Column="0" Text="Underweight" FontSize="16" TextColor="#e74c3c"/>
+                        <Label Grid.Column="1" Text="Below 18.5" FontSize="16" 
+                               FontAttributes="Bold" HorizontalOptions="Center" TextColor="#2c3e50"/>
+                        <Label Grid.Column="2" Text="&lt; 18.5" FontSize="14" 
+                               HorizontalOptions="End" TextColor="#7f8c8d"/>
+                    </Grid>
+                    
+                    <!-- Category 2 -->
+                    <Grid ColumnDefinitions="2*,1*,1*" Padding="12" BackgroundColor="#d5f4e6">
+                        <Label Grid.Column="0" Text="Healthy" FontSize="16" TextColor="#27ae60"/>
+                        <Label Grid.Column="1" Text="18.5 – 24.9" FontSize="16" 
+                               FontAttributes="Bold" HorizontalOptions="Center" TextColor="#2c3e50"/>
+                        <Label Grid.Column="2" Text="18.5-24.9" FontSize="14" 
+                               HorizontalOptions="End" TextColor="#27ae60"/>
+                    </Grid>
+                    
+                    <!-- Category 3 -->
+                    <Grid ColumnDefinitions="2*,1*,1*" Padding="12" BackgroundColor="#fff3cd">
+                        <Label Grid.Column="0" Text="Overweight" FontSize="16" TextColor="#f39c12"/>
+                        <Label Grid.Column="1" Text="25.0 – 29.9" FontSize="16" 
+                               FontAttributes="Bold" HorizontalOptions="Center" TextColor="#2c3e50"/>
+                        <Label Grid.Column="2" Text="25.0-29.9" FontSize="14" 
+                               HorizontalOptions="End" TextColor="#f39c12"/>
+                    </Grid>
+                    
+                    <!-- Category 4 -->
+                    <Grid ColumnDefinitions="2*,1*,1*" Padding="12" BackgroundColor="#f8d7da">
+                        <Label Grid.Column="0" Text="Obese" FontSize="16" TextColor="#e74c3c"/>
+                        <Label Grid.Column="1" Text="30.0 or above" FontSize="16" 
+                               FontAttributes="Bold" HorizontalOptions="Center" TextColor="#2c3e50"/>
+                        <Label Grid.Column="2" Text="≥ 30.0" FontSize="14" 
+                               HorizontalOptions="End" TextColor="#e74c3c"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+            
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

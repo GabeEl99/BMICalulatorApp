@@ -1,0 +1,8 @@
+<api type="release" assembly-name="BMI" mvid="f29bfae76f7e4c03906b1c9ad2e31863">
+  <module assembly-name="BMI" mvid="f29bfae76f7e4c03906b1c9ad2e31863" mvid-bytes="5/qb8n5vA0yQaxya0uMYYw==">
+    <types-scratch>
+      <entry key="crc64f99a0a8da32e8360/MainActivity" java-name="crc64f99a0a8da32e8360/MainActivity" managed-type-name="BMI.MainActivity" token="33554443" />
+      <entry key="crc64f99a0a8da32e8360/MainApplication" java-name="crc64f99a0a8da32e8360/MainApplication" managed-type-name="BMI.MainApplication" token="33554444" />
+    </types-scratch>
+  </module>
+</api>
